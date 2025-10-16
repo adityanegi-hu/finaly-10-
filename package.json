@@ -1,0 +1,20 @@
+{
+  "name": "smart-event-manager",
+  "version": "1.0.0",
+  "description": "Smart Event Manager with futuristic UI and MongoDB backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"No tests\""
+  },
+  "keywords": ["event", "manager", "mongodb", "express"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.7.0"
+  }
+}
