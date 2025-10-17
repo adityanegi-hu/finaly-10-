@@ -154,7 +154,7 @@ const serverAPI = {
 const applicationState = {
     // 🎯 Event Configuration
     eventSettings: dataStorage.loadData('ems.settings', {
-        eventName: 'Tech Conference 2024',
+        eventName: 'Tech Conference 2025',
         eventDate: new Date().toISOString().slice(0, 10),
         minTeamSize: 2,
         maxTeamSize: 5

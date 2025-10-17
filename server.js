@@ -46,7 +46,7 @@ const participantSchema = new mongoose.Schema({
 const Participant = mongoose.model('Participant', participantSchema);
 
 const settingsSchema = new mongoose.Schema({
-  eventName: { type: String, default: 'My Event' },
+  eventName: { type: String, default: 'Tech Conference 2025' },
   eventDate: { type: String, default: new Date().toISOString().slice(0, 10) },
   minTeamSize: { type: Number, default: 2 },
   maxTeamSize: { type: Number, default: 5 }
@@ -72,7 +72,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 // Settings
 app.get('/api/settings', async (req, res) => {
   if (useMemory) {
-    if (!mem.settings) mem.settings = { eventName: 'My Event', eventDate: new Date().toISOString().slice(0,10), minTeamSize: 2, maxTeamSize: 5 };
+    if (!mem.settings) mem.settings = { eventName: 'Tech Conference 2025', eventDate: new Date().toISOString().slice(0,10), minTeamSize: 2, maxTeamSize: 5 };
     return res.json(mem.settings);
   }
   const doc = await Setting.findOne();
