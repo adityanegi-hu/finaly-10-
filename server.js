@@ -47,7 +47,7 @@ const Participant = mongoose.model('Participant', participantSchema);
 
 const settingsSchema = new mongoose.Schema({
   eventName: { type: String, default: 'Tech Conference 2025' },
-  eventDate: { type: String, default: new Date().toISOString().slice(0, 10) },
+  eventDate: { type: String, default: '' },
   minTeamSize: { type: Number, default: 2 },
   maxTeamSize: { type: Number, default: 5 }
 });
@@ -72,7 +72,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 // Settings
 app.get('/api/settings', async (req, res) => {
   if (useMemory) {
-    if (!mem.settings) mem.settings = { eventName: 'Tech Conference 2025', eventDate: new Date().toISOString().slice(0,10), minTeamSize: 2, maxTeamSize: 5 };
+    if (!mem.settings) mem.settings = { eventName: 'Tech Conference 2025', eventDate: '', minTeamSize: 2, maxTeamSize: 5 };
     return res.json(mem.settings);
   }
   const doc = await Setting.findOne();
@@ -221,7 +221,7 @@ async function start() {
     useMemory = true;
     console.warn('MongoDB not available, starting with in-memory storage. Data will reset on restart.');
   }
-  app.listen(PORT, () => console.log(`Server running at   http://localhost:3000`));
+  app.listen(PORT, () => console.log(`Server running at http://localhost:3000`));
 }
 
 start();

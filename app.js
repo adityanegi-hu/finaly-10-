@@ -155,7 +155,7 @@ const applicationState = {
     // 🎯 Event Configuration
     eventSettings: dataStorage.loadData('ems.settings', {
         eventName: 'Tech Conference 2025',
-        eventDate: new Date().toISOString().slice(0, 10),
+        eventDate: '', // No date display
         minTeamSize: 2,
         maxTeamSize: 5
     }), 
@@ -1535,8 +1535,8 @@ function clearAllApplicationData() {
     
     applicationState.registeredParticipants = [];
     applicationState.eventSettings = {
-        eventName: 'My Event',
-        eventDate: new Date().toISOString().slice(0, 10),
+        eventName: 'Tech Conference 2025',
+        eventDate: '',
         minTeamSize: 2,
         maxTeamSize: 5
     };
@@ -1678,7 +1678,15 @@ function switchToTab(targetTabId) {
 function refreshAllDisplays() {
     // Update header information
     document.getElementById('headerTitle').textContent = applicationState.eventSettings.eventName;
-    document.getElementById('headerDate').textContent = applicationState.eventSettings.eventDate;
+    
+    // Hide date if empty, otherwise show it
+    const headerDateElement = document.getElementById('headerDate');
+    if (applicationState.eventSettings.eventDate && applicationState.eventSettings.eventDate.trim() !== '') {
+        headerDateElement.textContent = applicationState.eventSettings.eventDate;
+        headerDateElement.style.display = 'inline-block';
+    } else {
+        headerDateElement.style.display = 'none';
+    }
     
     // Update team size displays
     document.getElementById('tsRange').textContent = `${applicationState.eventSettings.minTeamSize}-${applicationState.eventSettings.maxTeamSize}`;
